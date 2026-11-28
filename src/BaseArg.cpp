@@ -5,6 +5,8 @@
  */
 
 
+#include <stdexcept>
+
 #include "cli/BaseArg.hpp"
 
 
@@ -23,7 +25,12 @@ namespace tbaricault::cli
 
     void BaseArg::extract(Context&)
     {
-        throw std::runtime_error("`extract` isn't implemented");
+        if (this->_repeatable)
+            return;
+        if (this->_invoked)
+            throw std::runtime_error("option '" + this->_name + "' cannot be invoked twice");
+        this->_invoked = true;
+        return;
     }
 
 }

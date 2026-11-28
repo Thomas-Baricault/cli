@@ -134,6 +134,22 @@ namespace tbaricault::cli
             std::span<const std::string> getArgv() const noexcept;
 
             /**
+             * @brief Returns the index of the current reading argument
+             * 
+             * @return Index
+             */
+            std::size_t getCurrent() const noexcept;
+
+            /**
+             * @brief Returns the argument at a specific index
+             * 
+             * @param i Argument index
+             * 
+             * @return Argument
+             */
+            const std::string& getArg(std::size_t i) const;
+
+            /**
              * @brief Sets the output stream
              * 
              * @param out Output stream
@@ -146,15 +162,6 @@ namespace tbaricault::cli
              * @param err Error output stream
              */
             void setErr(std::ostream& err) noexcept;
-
-            /**
-             * @brief Returns the current argument
-             * 
-             * @return Current argument
-             * 
-             * @throws std::runtime_error If there is no argument to retrieve
-             */
-            const std::string& currentArg() const;
 
             /**
              * @brief Iterates through the arguments

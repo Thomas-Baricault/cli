@@ -1,12 +1,22 @@
 cmake_minimum_required(VERSION 3.20)
 
 
-if(NOT DEFINED NAME)
-    message(FATAL_ERROR "NAME is required")
-endif()
+include("${CMAKE_SOURCE_DIR}/config.cmake")
 
-if(NOT DEFINED VERSION)
-    message(FATAL_ERROR "VERSION is required")
+
+if(ENV)
+
+    set(CMAKE_INSTALL_PREFIX
+        "${ENV}"
+        CACHE PATH "Install prefix"
+        FORCE
+    )
+
+    list(PREPEND CMAKE_PREFIX_PATH "${ENV}")
+    list(PREPEND CMAKE_INCLUDE_PATH "${ENV}/include")
+    list(PREPEND CMAKE_LIBRARY_PATH "${ENV}/lib")
+    list(PREPEND CMAKE_PROGRAM_PATH "${ENV}/bin")
+
 endif()
 
 
@@ -19,36 +29,6 @@ project(${TARGET_NAME}
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
-
-if(NOT DEFINED PACKAGES)
-    set(PACKAGES "")
-endif()
-
-if(NOT DEFINED TARGETS)
-    set(TARGETS "")
-endif()
-
-if(NOT DEFINED SRC)
-    set(SRC "")
-endif()
-
-
-if(ENV)
-    set(
-        CMAKE_INSTALL_PREFIX
-        "${ENV}"
-        CACHE PATH "Install prefix"
-        FORCE
-    )
-
-    list(APPEND CMAKE_PREFIX_PATH "${ENV}")
-endif()
-
-
-separate_arguments(PACKAGES)
-separate_arguments(TARGETS)
-separate_arguments(SRC)
 
 
 if(SRC)
@@ -65,15 +45,6 @@ if(SRC)
             $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
             $<INSTALL_INTERFACE:include>
     )
-
-    if (ENV)
-
-        target_include_directories(${TARGET_NAME}
-            PUBLIC
-                "${ENV}/include"
-        )
-
-    endif()
 
 
     target_compile_options(${TARGET_NAME}
@@ -94,15 +65,6 @@ else()
             $<INSTALL_INTERFACE:include>
     )
 
-    if (ENV)
-
-        target_include_directories(${TARGET_NAME}
-            INTERFACE
-                "${ENV}/include"
-        )
-
-    endif()
-
 endif()
 
 
@@ -120,31 +82,12 @@ endforeach()
 
 if(SRC)
 
-    if(ENV)
-
-        target_link_directories(${TARGET_NAME}
-            PUBLIC
-                "${ENV}/lib"
-        )
-
-    endif()
-
-
     target_link_libraries(${TARGET_NAME}
         PUBLIC
             ${TARGETS}
     )
 
 else()
-
-    if(ENV)
-
-        target_link_directories(${TARGET_NAME}
-            INTERFACE
-                "${ENV}/lib"
-        )
-
-    endif()
 
     target_link_libraries(${TARGET_NAME}
         INTERFACE
@@ -174,7 +117,7 @@ install(
     EXPORT ${TARGET_NAME}-targets
     FILE ${TARGET_NAME}-targets.cmake
     NAMESPACE tbaricault::
-    DESTINATION lib/cmake/${TARGET_NAME}
+    DESTINATION "lib/cmake/${TARGET_NAME}"
 )
 
 
@@ -184,23 +127,23 @@ set(DEPENDENCIES "${PACKAGES}")
 
 configure_package_config_file(
     cmake/config.cmake.in
-    ${CMAKE_CURRENT_BINARY_DIR}/${TARGET_NAME}Config.cmake
-    INSTALL_DESTINATION lib/cmake/${TARGET_NAME}
+    "${CMAKE_CURRENT_BINARY_DIR}/${TARGET_NAME}Config.cmake"
+    INSTALL_DESTINATION "lib/cmake/${TARGET_NAME}"
 )
 
 install(
-    FILES ${CMAKE_CURRENT_BINARY_DIR}/${TARGET_NAME}Config.cmake
-    DESTINATION lib/cmake/${TARGET_NAME}
+    FILES "${CMAKE_CURRENT_BINARY_DIR}/${TARGET_NAME}Config.cmake"
+    DESTINATION "lib/cmake/${TARGET_NAME}"
 )
 
 
 write_basic_package_version_file(
-    ${CMAKE_CURRENT_BINARY_DIR}/${TARGET_NAME}ConfigVersion.cmake
-    VERSION ${PROJECT_VERSION}
+    "${CMAKE_CURRENT_BINARY_DIR}/${TARGET_NAME}ConfigVersion.cmake"
+    VERSION "${PROJECT_VERSION}"
     COMPATIBILITY SameMajorVersion
 )
 
 install(
-    FILES ${CMAKE_CURRENT_BINARY_DIR}/${TARGET_NAME}ConfigVersion.cmake
-    DESTINATION lib/cmake/${TARGET_NAME}
+    FILES "${CMAKE_CURRENT_BINARY_DIR}/${TARGET_NAME}ConfigVersion.cmake"
+    DESTINATION "lib/cmake/${TARGET_NAME}"
 )

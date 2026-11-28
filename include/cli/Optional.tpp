@@ -23,21 +23,21 @@ namespace tbaricault::cli
     template<typename T>
     const T& Optional<T>::getValue() const noexcept
     {
-        if (this->_defined)
+        if (this->_invoked)
             return this->_value;
         else
             return this->_default;
     }
 
     template<typename T>
-    Optional<T>& Optional<T>::setValueName(std::string value)
+    Optional<T>& Optional<T>::setValueName(std::string value) noexcept
     {
         this->_valueName = std::move(value);
         return *this;
     }
 
     template<typename T>
-    Optional<T>& Optional<T>::setDefault(T value)
+    Optional<T>& Optional<T>::setDefault(T value) noexcept
     {
         this->_default = std::move(value);
         return *this;
@@ -50,7 +50,12 @@ namespace tbaricault::cli
         out << "    --" << this->_name;
         if (this->_short)
             out << ", -" << this->_short;
-        out << " <" << this->_valueName << '=' << tbaricault::uniconvert::convert<T, std::string>(this->_default) << '>' << std::endl;
+        out << " <";
+        if (this->_valueName.empty())
+            out << "value";
+        else
+            out << this->_valueName;
+        out << '=' << tbaricault::uniconvert::convert<T, std::string>(this->_default) << '>' << std::endl;
         if (!this->_description.empty())
             out << tbaricault::str::indent(this->_description, 8) << std::endl;
         return;
@@ -59,13 +64,13 @@ namespace tbaricault::cli
     template<typename T>
     void Optional<T>::extract(Context& context)
     {
+        BaseArg::extract(context);
         if (context.isEnded())
             throw std::runtime_error("option '" + this->_name + "' requires an argument");
         const std::string& value = context.nextArg();
         try
         {
             this->_value = tbaricault::uniconvert::convert<std::string, T>(value);
-            this->_defined = true;
         }
         catch (const std::invalid_argument&)
         {

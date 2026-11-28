@@ -1,35 +1,13 @@
-NAME		?=	cli
-VERSION		?=	1.0.0
-ENV			?=	
-
-
-PACKAGES	=	tbaricault_str			\
-				tbaricault_uniconvert
-
-TARGETS		=	tbaricault::str			\
-				tbaricault::uniconvert
-
-SRC			=	BaseArg	\
-				Command	\
-				Context	\
-				Flag	\
-				utils
+ENV	?=	
 
 
 all: build
 
 configure:
-	@cmake							\
-		-B build 					\
-		-DNAME="$(NAME)"			\
-		-DVERSION="$(VERSION)"		\
-		-DENV="$(ENV)"				\
-		-DPACKAGES="$(PACKAGES)"	\
-		-DTARGETS="$(TARGETS)"		\
-		-DSRC="$(SRC)"
+	@cmake -S . -B build -DENV="$(ENV)"
 
 build: configure
-	@cmake --build build
+	@cmake --build build --parallel
 
 clean:
 	@rm -dfr build

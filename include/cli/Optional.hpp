@@ -76,13 +76,20 @@ namespace tbaricault::cli
             Optional& operator=(Optional&& other) noexcept = default;
 
             /**
+             * @brief Returns the argument value
+             * 
+             * @return Argument value
+             */
+            virtual const T& getValue() const noexcept override;
+
+            /**
              * @brief Sets the argument value name
              * 
              * @param value Argument value name
              * 
              * @return Reference to this argument
              */
-            Optional& setValueName(std::string value);
+            Optional& setValueName(std::string value) noexcept;
 
             /**
              * @brief Sets the argument default value
@@ -91,14 +98,7 @@ namespace tbaricault::cli
              * 
              * @return Reference to this argument
              */
-            Optional& setDefault(T value);
-
-            /**
-             * @brief Returns the argument value
-             * 
-             * @return Argument value
-             */
-            virtual const T& getValue() const noexcept override;
+            Optional& setDefault(T value) noexcept;
 
             /**
              * @brief Prints the argument short help
@@ -125,11 +125,6 @@ namespace tbaricault::cli
              * @brief Argument value name
              */
             std::string _valueName;
-
-            /**
-             * @brief Whether a value has been provided
-             */
-            bool _defined = false;
 
             /**
              * @brief Argument default value

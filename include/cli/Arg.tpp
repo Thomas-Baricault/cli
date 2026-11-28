@@ -21,16 +21,23 @@ namespace tbaricault::cli
     }
 
     template<typename This>
-    This& Arg<This>::setName(std::string value)
+    This& Arg<This>::setName(std::string value) noexcept
     {
         this->_name = std::move(value);
         return static_cast<This&>(*this);
     }
 
     template<typename This>
-    This& Arg<This>::setDescription(std::string value)
+    This& Arg<This>::setDescription(std::string value) noexcept
     {
         this->_description = std::move(value);
+        return static_cast<This&>(*this);
+    }
+
+    template<typename This>
+    This& Arg<This>::setRepeatable(bool value) noexcept
+    {
+        this->_repeatable = value;
         return static_cast<This&>(*this);
     }
 

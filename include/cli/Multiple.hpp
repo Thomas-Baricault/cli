@@ -86,7 +86,16 @@ namespace tbaricault::cli
              * 
              * @return Reference to this argument
              */
-            Multiple& setValueName(std::string value);
+            Multiple& setValueName(std::string value) noexcept;
+
+            /**
+             * @brief Sets whether the argument is variadic
+             * 
+             * @param value `true` if variadic, `false` otherwise
+             * 
+             * @return Reference to this argument
+             */
+            Multiple& setVariadic(bool value) noexcept;
 
             /**
              * @brief Prints the argument short help
@@ -113,6 +122,11 @@ namespace tbaricault::cli
              * @brief Value name
              */
             std::string _valueName;
+
+            /**
+             * @brief Whether the argument is variadic
+             */
+            bool _variadic = true;
 
     };
 

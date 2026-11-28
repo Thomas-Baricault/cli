@@ -117,6 +117,16 @@ namespace tbaricault::cli
              */
             std::string _description;
 
+            /**
+             * @brief Whether the argument is repeatable
+             */
+            bool _repeatable = false;
+
+            /**
+             * @brief Whether the argument was already invoked
+             */
+            bool _invoked = false;
+
     };
 
 }

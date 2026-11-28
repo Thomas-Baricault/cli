@@ -85,7 +85,7 @@ namespace tbaricault::cli
              * 
              * @return Reference to this argument
              */
-            This& setName(std::string value);
+            This& setName(std::string value) noexcept;
 
             /**
              * @brief Sets the argument description
@@ -94,7 +94,16 @@ namespace tbaricault::cli
              * 
              * @return Reference to this argument
              */
-            This& setDescription(std::string value);
+            This& setDescription(std::string value) noexcept;
+
+            /**
+             * @brief Sets whether the argument is repeatable
+             * 
+             * @param value `true` if repeatable, `false` otherwise
+             * 
+             * @return Reference to this argument
+             */
+            This& setRepeatable(bool value) noexcept;
 
     };
 

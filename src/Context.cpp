@@ -107,6 +107,16 @@ namespace tbaricault::cli
         return this->_argv;
     }
 
+    std::size_t Context::getCurrent() const noexcept
+    {
+        return this->_current;
+    }
+
+    const std::string& Context::getArg(std::size_t i) const
+    {
+        return this->_argv.at(i);
+    }
+
     void Context::setOut(std::ostream& out) noexcept
     {
         this->_out = &out;
@@ -119,17 +129,10 @@ namespace tbaricault::cli
         return;
     }
 
-    const std::string& Context::currentArg() const
-    {
-        if (this->_current == 0)
-            throw std::runtime_error("no argument to retrieve");
-        return this->_argv[this->_current - 1];
-    }
-
     const std::string& Context::nextArg()
     {
         if (this->isEnded())
-            throw std::runtime_error("no argument left");
+            throw std::invalid_argument("no argument left");
         return this->_argv[this->_current++];
     }
 

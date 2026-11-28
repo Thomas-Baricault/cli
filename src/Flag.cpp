@@ -27,8 +27,9 @@ namespace tbaricault::cli
         return;
     }
 
-    void Flag::extract(Context&)
+    void Flag::extract(Context& context)
     {
+        BaseArg::extract(context);
         this->_value = true;
         return;
     }

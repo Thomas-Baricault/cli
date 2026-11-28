@@ -77,9 +77,15 @@ target_link_libraries(
 
 ### Environment
 
-If you have a custom C++ installation, you can edit the `ENV` variable in the `Makefile` to specify your environment path.
+If you have a custom C++ installation, you can either specify the `ENV` variable when running the `make` command, or modify it within the `Makefile`.
 
 Example on Windows with MSYS2/MinGW64:
+
+```bash
+make install ENV=C:/msys64/mingw64
+```
+
+or
 
 ```makefile
 ENV = C:/msys64/mingw64
