@@ -79,14 +79,6 @@ foreach(PACKAGE ${PACKAGES})
     find_package(${PACKAGE} REQUIRED)
 endforeach()
 
-get_target_property(
-    UTF8CPP_INCLUDES
-    utf8cpp::utf8cpp
-    INTERFACE_INCLUDE_DIRECTORIES
-)
-
-message(STATUS "utf8cpp includes: ${UTF8CPP_INCLUDES}")
-
 
 if(SRC)
 
