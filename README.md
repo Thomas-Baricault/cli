@@ -77,18 +77,14 @@ target_link_libraries(
 
 ### Environment
 
-If you have a custom C++ installation, you can either specify the `ENV` variable when running the `make` command, or modify it within the `Makefile`.
+If you have a custom C++ installation, you can build and install the library using `CMake` commands.
 
 Example on Windows with MSYS2/MinGW64:
 
 ```bash
-make install ENV=C:/msys64/mingw64
-```
-
-or
-
-```makefile
-ENV = C:/msys64/mingw64
+cmake -S . -B build -DCMAKE_INSTALL_PREFIX="C:/msys64/mingw64"
+cmake --build build --parallel
+cmake --install build
 ```
 
 ## Documentation
