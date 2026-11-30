@@ -156,6 +156,7 @@ USAGE:
 
 
 DESCRIPTION:
+
     This is a test CLI
 
 
@@ -234,6 +235,7 @@ USAGE:
 
 
 DESCRIPTION:
+
     This is a test CLI
 
 
