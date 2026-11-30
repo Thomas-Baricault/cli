@@ -17,7 +17,7 @@ namespace tbaricault::cli
     template<typename This, typename T>
     ValueArg<This, T>::operator const T&() const noexcept
     {
-        return this->_value;
+        return this->getValue();
     }
 
     template<typename This, typename T>

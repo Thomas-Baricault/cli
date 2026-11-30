@@ -204,6 +204,11 @@ namespace tbaricault::cli
              */
             Command& parse(Context& context);
 
+            /**
+             * @brief Reset the command
+             */
+            virtual void reset() noexcept override;
+
 
         private:
 

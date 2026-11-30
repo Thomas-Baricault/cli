@@ -85,6 +85,11 @@ namespace tbaricault::cli
              */
             virtual void extract(Context& context) override;
 
+            /**
+             * @brief Reset the argument
+             */
+            virtual void reset() noexcept override;
+
     };
 
 }

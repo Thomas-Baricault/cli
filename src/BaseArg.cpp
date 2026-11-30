@@ -33,4 +33,10 @@ namespace tbaricault::cli
         return;
     }
 
+    void BaseArg::reset() noexcept
+    {
+        this->_invoked = false;
+        return;
+    }
+
 }

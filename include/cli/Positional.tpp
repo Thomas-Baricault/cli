@@ -45,4 +45,12 @@ namespace tbaricault::cli
         return;
     }
 
+    template<typename T>
+    void Positional<T>::reset() noexcept
+    {
+        BaseArg::reset();
+        this->_value = T{};
+        return;
+    }
+
 }

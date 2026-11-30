@@ -270,6 +270,13 @@ namespace tbaricault::cli
         }
     }
 
+    void Command::reset() noexcept
+    {
+        for (auto& [_, arg] : this->_args)
+            arg.reset();
+        return;
+    }
+
     void Command::_resetSubcommandsParent() noexcept
     {
         for (const auto& name : this->_subcommands)

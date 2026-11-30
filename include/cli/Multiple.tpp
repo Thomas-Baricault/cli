@@ -86,4 +86,12 @@ namespace tbaricault::cli
         return;
     }
 
+    template<typename T>
+    void Multiple<T>::reset() noexcept
+    {
+        BaseArg::reset();
+        this->_value.clear();
+        return;
+    }
+
 }

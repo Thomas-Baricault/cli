@@ -34,4 +34,11 @@ namespace tbaricault::cli
         return;
     }
 
+    void Flag::reset() noexcept
+    {
+        BaseArg::reset();
+        this->_value = false;
+        return;
+    }
+
 }

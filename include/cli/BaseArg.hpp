@@ -104,6 +104,11 @@ namespace tbaricault::cli
              */
             virtual void extract(Context& context);
 
+            /**
+             * @brief Reset the argument
+             */
+            virtual void reset() noexcept;
+
 
         protected:
 
