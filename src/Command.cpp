@@ -213,11 +213,6 @@ namespace tbaricault::cli
                         ignore = true;
                         continue;
                     }
-                    if (arg == "-h" || arg == "--help")
-                    {
-                        this->_args.at("help")->extract(context);
-                        return *this;
-                    }
                     if (arg.starts_with("-"))
                     {
                         if (arg.starts_with("--"))
