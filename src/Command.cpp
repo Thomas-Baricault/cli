@@ -34,10 +34,12 @@ namespace tbaricault::cli
         return this->_message.c_str();
     }
 
-    Command::Command()
+    Command::Command(bool enableHelp)
         : Arg::Arg()
         , ShortedArg::ShortedArg()
     {
+        if (!enableHelp)
+            return;
         this->add(Flag()
             .setName("help")
             .setShort('h')

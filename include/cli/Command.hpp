@@ -89,7 +89,7 @@ namespace tbaricault::cli
             /**
              * @brief Default constructor
              */
-            Command();
+            Command(bool enableHelp = true);
 
             /**
              * @brief Copy constructor
