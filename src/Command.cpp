@@ -270,7 +270,7 @@ namespace tbaricault::cli
     void Command::reset() noexcept
     {
         for (auto& [_, arg] : this->_args)
-            arg.reset();
+            (*arg).reset();
         return;
     }
 
