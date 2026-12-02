@@ -15,6 +15,15 @@
 namespace tbaricault::cli
 {
 
+    Flag::operator std::string() const
+    {
+        if (!this->_invoked)
+            return "";
+        return this->_short
+            ? std::string("-") + this->_short
+            : std::string("--") + this->_name;
+    }
+
     void Flag::shortHelp(const Context& context) const
     {
         std::ostream& out = context.getOut();
@@ -31,13 +40,6 @@ namespace tbaricault::cli
     {
         BaseArg::extract(context);
         this->_value = true;
-        return;
-    }
-
-    void Flag::reset() noexcept
-    {
-        BaseArg::reset();
-        this->_value = false;
         return;
     }
 

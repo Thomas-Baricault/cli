@@ -8,10 +8,8 @@
 #pragma once
 
 
-#include <optional>
 #include <string>
 
-#include "Arg.hpp"
 #include "ShortedArg.hpp"
 #include "ValueArg.hpp"
 
@@ -26,8 +24,7 @@ namespace tbaricault::cli
      */
     template<typename T>
     class Optional final
-        : public Arg<Optional<T>>
-        , public ShortedArg<Optional<T>>
+        : public ShortedArg<Optional<T>>
         , public ValueArg<Optional<T>, T>
     {
 
@@ -76,6 +73,11 @@ namespace tbaricault::cli
             Optional& operator=(Optional&& other) noexcept = default;
 
             /**
+             * @brief Returns the command line representation of the argument
+             */
+            virtual operator std::string() const override;
+
+            /**
              * @brief Returns the argument value
              * 
              * @return Argument value
@@ -117,11 +119,6 @@ namespace tbaricault::cli
              * @warning This function will always throw for command, use `parse` instead
              */
             virtual void extract(Context& context) override;
-
-            /**
-             * @brief Reset the argument
-             */
-            virtual void reset() noexcept override;
 
 
         private:

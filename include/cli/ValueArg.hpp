@@ -8,6 +8,9 @@
 #pragma once
 
 
+#include "Arg.hpp"
+
+
 namespace tbaricault::cli
 {
 
@@ -19,6 +22,7 @@ namespace tbaricault::cli
      */
     template<typename This, typename T>
     class ValueArg
+        : public Arg<This>
     {
 
         public:
@@ -76,6 +80,20 @@ namespace tbaricault::cli
              * @return Argument value
              */
             virtual const T& getValue() const noexcept;
+
+            /**
+             * @brief Sets the argument value
+             * 
+             * @param value Argument value
+             * 
+             * @return Reference to this argument
+             */
+            This& setValue(T value) noexcept;
+
+            /**
+             * @brief Reset the argument
+             */
+            virtual void reset() noexcept override;
 
 
         protected:

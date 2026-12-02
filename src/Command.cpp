@@ -119,13 +119,28 @@ namespace tbaricault::cli
         return *this;
     }
 
+    Command::operator std::string() const
+    {
+        if (!this->_invoked)
+            return "";
+        std::string result = this->getFullPath();
+        for (const auto& name : this->_positionals)
+            if (this->_args.at(name)->isInvoked())
+                result += ' ' + static_cast<std::string>(*this->_args.at(name));
+        for (const auto& name : this->_optionals)
+            if (this->_args.at(name)->isInvoked())
+                result += ' ' + static_cast<std::string>(*this->_args.at(name));
+        return result;
+    }
+
     std::string Command::getFullPath() const
     {
         std::string result = this->_name;
         Command* command = this->_parent;
         while (command)
         {
-            result = command->_name + ' ' + result;
+            if (!command->_name.empty())
+                result = command->_name + ' ' + result;
             command = command->_parent;
         }
         return result;
@@ -201,6 +216,7 @@ namespace tbaricault::cli
     {
         try
         {
+            BaseArg::extract(context);
             bool ignore = false;
             std::size_t i = 0;
             while (!context.isEnded())
@@ -269,6 +285,7 @@ namespace tbaricault::cli
 
     void Command::reset() noexcept
     {
+        this->_invoked = false;
         for (auto& [_, arg] : this->_args)
             (*arg).reset();
         return;

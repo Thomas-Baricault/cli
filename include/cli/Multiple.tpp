@@ -21,6 +21,28 @@ namespace tbaricault::cli
 {
 
     template<typename T>
+    Multiple<T>::operator std::string() const
+    {
+        if (!this->_invoked)
+            return "";
+        std::string result;
+        std::string prefix = this->_short
+            ? std::string("-") + this->_short
+            : std::string("--") + this->_name;
+        bool first = true;
+        for (const auto& value : this->_value)
+        {
+            if (!first)
+                result += ' ';
+            if (first || !this->_variadic)
+                result += prefix + ' ';
+            result += tbaricault::uniconvert::convert<T, std::string>(value);
+            first = false;
+        }
+        return result;
+    }
+
+    template<typename T>
     const std::string& Multiple<T>::getValueName() const noexcept
     {
         return this->_valueName;
@@ -83,14 +105,6 @@ namespace tbaricault::cli
             context.nextArg();
         }
         while (this->_variadic && !context.isEnded());
-        return;
-    }
-
-    template<typename T>
-    void Multiple<T>::reset() noexcept
-    {
-        BaseArg::reset();
-        this->_value.clear();
         return;
     }
 

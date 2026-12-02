@@ -21,6 +21,14 @@ namespace tbaricault::cli
 {
 
     template<typename T>
+    Positional<T>::operator std::string() const
+    {
+        if (!this->_invoked)
+            return "";
+        return tbaricault::uniconvert::convert<T, std::string>(this->_value);
+    }
+
+    template<typename T>
     void Positional<T>::shortHelp(const Context& context) const
     {
         std::ostream& out = context.getOut();
@@ -42,14 +50,6 @@ namespace tbaricault::cli
         {
             throw std::runtime_error("invalid value for '" + this->_name + "', given '" + value + "'");
         }
-        return;
-    }
-
-    template<typename T>
-    void Positional<T>::reset() noexcept
-    {
-        BaseArg::reset();
-        this->_value = T{};
         return;
     }
 

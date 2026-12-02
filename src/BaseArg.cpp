@@ -13,6 +13,16 @@
 namespace tbaricault::cli
 {
 
+    bool BaseArg::isInvoked() const noexcept
+    {
+        return this->_invoked;
+    }
+
+    bool BaseArg::isRepeatable() const noexcept
+    {
+        return this->_repeatable;
+    }
+
     const std::string& BaseArg::getName() const noexcept
     {
         return this->_name;
@@ -25,17 +35,9 @@ namespace tbaricault::cli
 
     void BaseArg::extract(Context&)
     {
-        if (this->_repeatable)
-            return;
-        if (this->_invoked)
+        if (this->_invoked && !this->_repeatable)
             throw std::runtime_error("option '" + this->_name + "' cannot be invoked twice");
         this->_invoked = true;
-        return;
-    }
-
-    void BaseArg::reset() noexcept
-    {
-        this->_invoked = false;
         return;
     }
 

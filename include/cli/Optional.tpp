@@ -21,6 +21,17 @@ namespace tbaricault::cli
 {
 
     template<typename T>
+    Optional<T>::operator std::string() const
+    {
+        if (!this->_invoked)
+            return "";
+        std::string result = this->_short
+            ? std::string("-") + this->_short
+            : std::string("--") + this->_name;
+        return result + ' ' + tbaricault::uniconvert::convert<T, std::string>(this->_value);
+    }
+
+    template<typename T>
     const T& Optional<T>::getValue() const noexcept
     {
         if (this->_invoked)
@@ -76,14 +87,6 @@ namespace tbaricault::cli
         {
             throw std::runtime_error("invalid value for '" + this->_name + "', given '" + value + "'");
         }
-        return;
-    }
-
-    template<typename T>
-    void Optional<T>::reset() noexcept
-    {
-        BaseArg::reset();
-        this->_value = T{};
         return;
     }
 

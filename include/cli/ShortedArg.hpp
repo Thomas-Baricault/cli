@@ -86,7 +86,7 @@ namespace tbaricault::cli
             /**
              * @brief Argument short
              */
-            char _short;
+            char _short = '\0';
 
     };
 

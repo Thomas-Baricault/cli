@@ -8,7 +8,6 @@
 #pragma once
 
 
-#include "Arg.hpp"
 #include "ValueArg.hpp"
 
 
@@ -21,9 +20,8 @@ namespace tbaricault::cli
      * @tparam T Value type
      */
     template<typename T>
-    class Positional
-        : public Arg<Positional<T>>
-        , public ValueArg<Positional<T>, T>
+    class Positional final
+        : public ValueArg<Positional<T>, T>
     {
 
         public:
@@ -71,6 +69,11 @@ namespace tbaricault::cli
             Positional& operator=(Positional&& other) noexcept = default;
 
             /**
+             * @brief Returns the command line representation of the argument
+             */
+            virtual operator std::string() const override;
+
+            /**
              * @brief Prints the argument short help
              * 
              * @param context Context to print in
@@ -87,11 +90,6 @@ namespace tbaricault::cli
              * @warning This function will always throw for command, use `parse` instead
              */
             virtual void extract(Context& context) override;
-
-            /**
-             * @brief Reset the argument
-             */
-            virtual void reset() noexcept override;
 
     };
 

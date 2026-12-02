@@ -68,11 +68,30 @@ namespace tbaricault::cli
             BaseArg& operator=(BaseArg&& other) noexcept = default;
 
             /**
+             * @brief Returns the command line representation of the argument
+             */
+            virtual operator std::string() const = 0;
+
+            /**
              * @brief Constructs a deep copy of the argument
              * 
              * @return Pointer to the copy
              */
             virtual std::unique_ptr<BaseArg> clone() const = 0;
+
+            /**
+             * @brief Returns whether the argument is invoked
+             * 
+             * @return `true` if invoked, `false` otherwise
+             */
+            bool isInvoked() const noexcept;
+
+            /**
+             * @brief Returns whether the argument is repeatable
+             * 
+             * @return `true` if repeatable, `false` otherwise
+             */
+            bool isRepeatable() const noexcept;
 
             /**
              * @brief Returns the argument name
@@ -107,10 +126,20 @@ namespace tbaricault::cli
             /**
              * @brief Reset the argument
              */
-            virtual void reset() noexcept;
+            virtual void reset() noexcept = 0;
 
 
         protected:
+
+            /**
+             * @brief Whether the argument was invoked
+             */
+            bool _invoked = false;
+
+            /**
+             * @brief Whether the argument is repeatable
+             */
+            bool _repeatable = false;
 
             /**
              * @brief Argument name
@@ -121,16 +150,6 @@ namespace tbaricault::cli
              * @brief Argument description
              */
             std::string _description;
-
-            /**
-             * @brief Whether the argument is repeatable
-             */
-            bool _repeatable = false;
-
-            /**
-             * @brief Whether the argument was already invoked
-             */
-            bool _invoked = false;
 
     };
 

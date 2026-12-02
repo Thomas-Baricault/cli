@@ -26,4 +26,20 @@ namespace tbaricault::cli
         return this->_value;
     }
 
+    template<typename This, typename T>
+    This& ValueArg<This, T>::setValue(T value) noexcept
+    {
+        this->_invoked = true;
+        this->_value = std::move(value);
+        return static_cast<This&>(*this);
+    }
+
+    template<typename This, typename T>
+    void ValueArg<This, T>::reset() noexcept
+    {
+        this->_invoked = false;
+        this->_value = T{};
+        return;
+    }
+
 }

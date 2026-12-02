@@ -8,7 +8,6 @@
 #pragma once
 
 
-#include "Arg.hpp"
 #include "ShortedArg.hpp"
 #include "ValueArg.hpp"
 
@@ -20,8 +19,7 @@ namespace tbaricault::cli
      * @brief CLI flag argument
      */
     class Flag final
-        : public Arg<Flag>
-        , public ShortedArg<Flag>
+        : public ShortedArg<Flag>
         , public ValueArg<Flag, bool>
     {
 
@@ -70,6 +68,11 @@ namespace tbaricault::cli
             Flag& operator=(Flag&& other) noexcept = default;
 
             /**
+             * @brief Returns the command line representation of the argument
+             */
+            virtual operator std::string() const override;
+
+            /**
              * @brief Prints the argument short help
              * 
              * @param context Context to print in
@@ -84,11 +87,6 @@ namespace tbaricault::cli
              * @throws std::runtime_error If parsing failed
              */
             virtual void extract(Context& context) override;
-
-            /**
-             * @brief Reset the argument
-             */
-            virtual void reset() noexcept override;
 
     };
 

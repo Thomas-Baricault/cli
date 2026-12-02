@@ -129,6 +129,11 @@ namespace tbaricault::cli
             Command& operator=(Command&& other) noexcept;
 
             /**
+             * @brief Returns the command line corresponding to the command state
+             */
+            virtual operator std::string() const override;
+
+            /**
              * @brief Returns the command full path
              * 
              * @return Full path
@@ -155,6 +160,20 @@ namespace tbaricault::cli
              */
             template<std::derived_from<BaseArg> T = BaseArg>
             const T& getArg(const std::string& name) const;
+
+            /**
+             * @brief Returns the argument associated to a name
+             * 
+             * @tparam T Argument type
+             * 
+             * @param name Argument name
+             * 
+             * @return Argument
+             * 
+             * @throws std::invalid_argument If argument cannot be retrieved
+             */
+            template<std::derived_from<BaseArg> T = BaseArg>
+            T& getArg(const std::string& name);
 
             /**
              * @brief Sets the command callback

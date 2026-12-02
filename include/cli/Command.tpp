@@ -23,6 +23,14 @@ namespace tbaricault::cli
     }
 
     template<std::derived_from<BaseArg> T>
+    T& Command::getArg(const std::string& name)
+    {
+        if (this->_args.contains(name))
+            return *static_cast<T*>(this->_args.at(name).get());
+        throw std::invalid_argument("no argument names '" + name + "'");
+    }
+
+    template<std::derived_from<BaseArg> T>
     Command& Command::add(const Arg<T>& arg)
     {
         if (arg.getName().length() < 2)

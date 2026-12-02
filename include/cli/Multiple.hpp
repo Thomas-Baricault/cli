@@ -8,7 +8,6 @@
 #pragma once
 
 
-#include "Arg.hpp"
 #include "ShortedArg.hpp"
 #include "ValueArg.hpp"
 
@@ -23,8 +22,7 @@ namespace tbaricault::cli
      */
     template<typename T>
     class Multiple final
-        : public Arg<Multiple<T>>
-        , public ShortedArg<Multiple<T>>
+        : public ShortedArg<Multiple<T>>
         , public ValueArg<Multiple<T>, std::vector<T>>
     {
 
@@ -73,6 +71,11 @@ namespace tbaricault::cli
             Multiple& operator=(Multiple&& other) noexcept = default;
 
             /**
+             * @brief Returns the command line representation of the argument
+             */
+            virtual operator std::string() const override;
+
+            /**
              * @brief Returns the argument value name
              * 
              * @return Value name
@@ -114,11 +117,6 @@ namespace tbaricault::cli
              * @warning This function will always throw for command, use `parse` instead
              */
             virtual void extract(Context& context) override;
-
-            /**
-             * @brief Reset the argument
-             */
-            virtual void reset() noexcept override;
 
 
         private:
