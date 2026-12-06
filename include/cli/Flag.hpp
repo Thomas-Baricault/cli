@@ -73,13 +73,6 @@ namespace tbaricault::cli
             virtual operator std::string() const override;
 
             /**
-             * @brief Prints the argument short help
-             * 
-             * @param context Context to print in
-             */
-            virtual void shortHelp(const Context& context) const override;
-
-            /**
              * @brief Parse and extract arg from context
              * 
              * @param context Context to parse
@@ -87,6 +80,13 @@ namespace tbaricault::cli
              * @throws std::runtime_error If parsing failed
              */
             virtual void extract(Context& context) override;
+
+            /**
+             * @brief Prints the argument short help
+             * 
+             * @param context Context to print in
+             */
+            virtual void shortHelp(const Context& context) const override;
 
     };
 

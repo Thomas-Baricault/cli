@@ -12,6 +12,16 @@
 namespace tbaricault::cli
 {
 
+    std::string escape(const std::string& str)
+    {
+        return str;
+    }
+
+    std::string unescape(const std::string& str)
+    {
+        return str;
+    }
+
     int run(Command command, Context context)
     {
         try

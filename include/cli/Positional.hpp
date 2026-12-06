@@ -8,7 +8,7 @@
 #pragma once
 
 
-#include "ValueArg.hpp"
+#include "DefaultedArg.hpp"
 
 
 namespace tbaricault::cli
@@ -21,7 +21,7 @@ namespace tbaricault::cli
      */
     template<typename T>
     class Positional final
-        : public ValueArg<Positional<T>, T>
+        : public DefaultedArg<Positional<T>, T>
     {
 
         public:
@@ -74,13 +74,6 @@ namespace tbaricault::cli
             virtual operator std::string() const override;
 
             /**
-             * @brief Prints the argument short help
-             * 
-             * @param context Context to print in
-             */
-            virtual void shortHelp(const Context& context) const override;
-
-            /**
              * @brief Parse and extract arg from context
              * 
              * @param context Context to parse
@@ -90,6 +83,20 @@ namespace tbaricault::cli
              * @warning This function will always throw for command, use `parse` instead
              */
             virtual void extract(Context& context) override;
+
+            /**
+             * @brief Check whether the argument was correctly extracted
+             * 
+             * @throws std::runtime_error If extraction contains errors
+             */
+            virtual void check() const override;
+
+            /**
+             * @brief Prints the argument short help
+             * 
+             * @param context Context to print in
+             */
+            virtual void shortHelp(const Context& context) const override;
 
     };
 

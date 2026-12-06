@@ -99,6 +99,13 @@ namespace tbaricault::cli
             Context& operator=(Context&& other) noexcept = default;
 
             /**
+             * @brief Checks whether the context process options
+             * 
+             * @return `true` if process options, `false` otherwise
+             */
+            bool isProcessingOptions() const noexcept;
+
+            /**
              * @brief Checks whether arguments iteration is ended
              * 
              * @return `true` if ended, `false` otherwise
@@ -165,12 +172,8 @@ namespace tbaricault::cli
 
             /**
              * @brief Iterates through the arguments
-             * 
-             * @return Next argument
-             * 
-             * @throws std::runtime_error If there is no argument left
              */
-            const std::string& nextArg();
+            void nextArg() noexcept;
 
 
         private:
@@ -194,6 +197,11 @@ namespace tbaricault::cli
              * @brief Current argument index
              */
             std::size_t _current = 0;
+
+            /**
+             * @brief Whether options need to be process
+             */
+            bool _processOptions = true;
 
     };
 

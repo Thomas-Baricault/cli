@@ -199,18 +199,9 @@ namespace tbaricault::cli
             Command& add(const Arg<T>& arg);
 
             /**
-             * @brief Prints help message to context
-             * 
-             * @param context Context to print in
+             * @brief Reset the command
              */
-            void help(const Context& context);
-
-            /**
-             * @brief Prints the command short help
-             * 
-             * @param context Context to print in
-             */
-            virtual void shortHelp(const Context& context) const override;
+            virtual void reset() noexcept override;
 
             /**
              * @brief Parse command from context
@@ -224,9 +215,18 @@ namespace tbaricault::cli
             Command& parse(Context& context);
 
             /**
-             * @brief Reset the command
+             * @brief Prints help message to context
+             * 
+             * @param context Context to print in
              */
-            virtual void reset() noexcept override;
+            void help(const Context& context);
+
+            /**
+             * @brief Prints the command short help
+             * 
+             * @param context Context to print in
+             */
+            virtual void shortHelp(const Context& context) const override;
 
 
         private:
@@ -260,6 +260,11 @@ namespace tbaricault::cli
              * @brief Positional argument names
              */
             std::vector<std::string> _positionals;
+
+            /**
+             * @brief Variadic argument names
+             */
+            std::set<std::string> _variadics;
 
             /**
              * @brief Optional argument names

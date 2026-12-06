@@ -82,6 +82,11 @@ namespace tbaricault::cli
         return;
     }
 
+    bool Context::isProcessingOptions() const noexcept
+    {
+        return this->_processOptions;
+    }
+
     bool Context::isEnded() const noexcept
     {
         return this->_current == this->_argv.size();
@@ -129,11 +134,11 @@ namespace tbaricault::cli
         return;
     }
 
-    const std::string& Context::nextArg()
+    void Context::nextArg() noexcept
     {
-        if (this->isEnded())
-            throw std::invalid_argument("no argument left");
-        return this->_argv[this->_current++];
+        while (!this->isEnded() && this->_argv.at(this->_current++) == "--")
+            this->_processOptions = !this->_processOptions;
+        return;
     }
 
 }

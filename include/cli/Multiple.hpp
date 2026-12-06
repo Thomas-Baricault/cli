@@ -101,13 +101,6 @@ namespace tbaricault::cli
             Multiple& setVariadic(bool value) noexcept;
 
             /**
-             * @brief Prints the argument short help
-             * 
-             * @param context Context to print in
-             */
-            virtual void shortHelp(const Context& context) const override;
-
-            /**
              * @brief Parse and extract arg from context
              * 
              * @param context Context to parse
@@ -117,6 +110,13 @@ namespace tbaricault::cli
              * @warning This function will always throw for command, use `parse` instead
              */
             virtual void extract(Context& context) override;
+
+            /**
+             * @brief Prints the argument short help
+             * 
+             * @param context Context to print in
+             */
+            virtual void shortHelp(const Context& context) const override;
 
 
         private:

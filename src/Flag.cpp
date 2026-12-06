@@ -24,6 +24,14 @@ namespace tbaricault::cli
             : std::string("--") + this->_name;
     }
 
+    void Flag::extract(Context& context)
+    {
+        BaseArg::extract(context);
+        context.nextArg();
+        this->_value = true;
+        return;
+    }
+
     void Flag::shortHelp(const Context& context) const
     {
         std::ostream& out = context.getOut();
@@ -33,13 +41,6 @@ namespace tbaricault::cli
         out << std::endl;
         if (!this->_description.empty())
             out << tbaricault::str::indent(this->_description, 8) << std::endl;
-        return;
-    }
-
-    void Flag::extract(Context& context)
-    {
-        BaseArg::extract(context);
-        this->_value = true;
         return;
     }
 

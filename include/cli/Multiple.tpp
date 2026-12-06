@@ -15,6 +15,7 @@
 #include <tbaricault/uniconvert.hpp>
 
 #include "Multiple.hpp"
+#include "utils.hpp"
 
 
 namespace tbaricault::cli
@@ -36,7 +37,7 @@ namespace tbaricault::cli
                 result += ' ';
             if (first || !this->_variadic)
                 result += prefix + ' ';
-            result += tbaricault::uniconvert::convert<T, std::string>(value);
+            result += escape(tbaricault::uniconvert::convert<T, std::string>(value));
             first = false;
         }
         return result;
@@ -63,6 +64,32 @@ namespace tbaricault::cli
     }
 
     template<typename T>
+    void Multiple<T>::extract(Context& context)
+    {
+        context.nextArg();
+        if (context.isEnded())
+            throw std::runtime_error("option '" + this->_name + "' requires an argument");
+        BaseArg::extract(context);
+        do
+        {
+            const std::string& value = context.getArg(context.getCurrent());
+            if (this->_variadic && context.isProcessingOptions() && value.front() == '-')
+                break;
+            try
+            {
+                this->_value.emplace_back(tbaricault::uniconvert::convert<std::string, T>(value));
+            }
+            catch (const std::invalid_argument&)
+            {
+                throw std::runtime_error("invalid value for '" + this->_name + "', given '" + value + "'");
+            }
+            context.nextArg();
+        }
+        while (this->_variadic && !context.isEnded());
+        return;
+    }
+
+    template<typename T>
     void Multiple<T>::shortHelp(const Context& context) const
     {
         std::ostream& out = context.getOut();
@@ -80,31 +107,6 @@ namespace tbaricault::cli
         out << std::endl;
         if (!this->_description.empty())
             out << tbaricault::str::indent(this->_description, 8) << std::endl;
-        return;
-    }
-
-    template<typename T>
-    void Multiple<T>::extract(Context& context)
-    {
-        BaseArg::extract(context);
-        if (context.isEnded())
-            throw std::runtime_error("option '" + this->_name + "' requires an argument");
-        do
-        {
-            const std::string& value = context.getArg(context.getCurrent());
-            if (this->_variadic && value.front() == '-')
-                break;
-            try
-            {
-                this->_value.emplace_back(tbaricault::uniconvert::convert<std::string, T>(value));
-            }
-            catch (const std::invalid_argument&)
-            {
-                throw std::runtime_error("invalid value for '" + this->_name + "', given '" + value + "'");
-            }
-            context.nextArg();
-        }
-        while (this->_variadic && !context.isEnded());
         return;
     }
 

@@ -11,7 +11,7 @@
 #include <string>
 
 #include "ShortedArg.hpp"
-#include "ValueArg.hpp"
+#include "DefaultedArg.hpp"
 
 
 namespace tbaricault::cli
@@ -25,7 +25,7 @@ namespace tbaricault::cli
     template<typename T>
     class Optional final
         : public ShortedArg<Optional<T>>
-        , public ValueArg<Optional<T>, T>
+        , public DefaultedArg<Optional<T>, T>
     {
 
         public:
@@ -78,13 +78,6 @@ namespace tbaricault::cli
             virtual operator std::string() const override;
 
             /**
-             * @brief Returns the argument value
-             * 
-             * @return Argument value
-             */
-            virtual const T& getValue() const noexcept override;
-
-            /**
              * @brief Sets the argument value name
              * 
              * @param value Argument value name
@@ -92,22 +85,6 @@ namespace tbaricault::cli
              * @return Reference to this argument
              */
             Optional& setValueName(std::string value) noexcept;
-
-            /**
-             * @brief Sets the argument default value
-             * 
-             * @param value Argument default value
-             * 
-             * @return Reference to this argument
-             */
-            Optional& setDefault(T value) noexcept;
-
-            /**
-             * @brief Prints the argument short help
-             * 
-             * @param context Context to print in
-             */
-            virtual void shortHelp(const Context& context) const override;
 
             /**
              * @brief Parse and extract arg from context
@@ -120,6 +97,13 @@ namespace tbaricault::cli
              */
             virtual void extract(Context& context) override;
 
+            /**
+             * @brief Prints the argument short help
+             * 
+             * @param context Context to print in
+             */
+            virtual void shortHelp(const Context& context) const override;
+
 
         private:
 
@@ -127,11 +111,6 @@ namespace tbaricault::cli
              * @brief Argument value name
              */
             std::string _valueName;
-
-            /**
-             * @brief Argument default value
-             */
-            T _default = T{};
 
     };
 

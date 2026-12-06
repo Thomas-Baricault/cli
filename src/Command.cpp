@@ -56,6 +56,7 @@ namespace tbaricault::cli
         , _shorts(other._shorts)
         , _subcommands(other._subcommands)
         , _positionals(other._positionals)
+        , _variadics(other._variadics)
         , _optionals(other._optionals)
     {
         for (const auto& [name, arg] : other._args)
@@ -73,6 +74,7 @@ namespace tbaricault::cli
         , _args(std::move(other._args))
         , _subcommands(std::move(other._subcommands))
         , _positionals(std::move(other._positionals))
+        , _variadics(std::move(other._variadics))
         , _optionals(std::move(other._optionals))
     {
         other._parent = nullptr;
@@ -96,6 +98,7 @@ namespace tbaricault::cli
         this->_resetSubcommandsParent();
         this->_subcommands = other._subcommands;
         this->_positionals = other._positionals;
+        this->_variadics = other._variadics;
         this->_optionals = other._optionals;
         return *this;
     }
@@ -113,6 +116,7 @@ namespace tbaricault::cli
         this->_resetSubcommandsParent();
         this->_subcommands = std::move(other._subcommands);
         this->_positionals = std::move(other._positionals);
+        this->_variadics = std::move(other._variadics);
         this->_optionals = std::move(other._optionals);
         other._parent = nullptr;
         other._callback = nullptr;
@@ -155,6 +159,81 @@ namespace tbaricault::cli
     {
         this->_callback = value;
         return *this;
+    }
+
+    void Command::reset() noexcept
+    {
+        this->_invoked = false;
+        for (auto& [_, arg] : this->_args)
+            (*arg).reset();
+        return;
+    }
+
+    Command& Command::parse(Context& context)
+    {
+        try
+        {
+            BaseArg::extract(context);
+            std::size_t i = 0;
+            while (!context.isEnded())
+            {
+                const std::string& arg = context.getArg(context.getCurrent());
+                if (context.isProcessingOptions())
+                {
+                    if (arg.starts_with("-"))
+                    {
+                        if (arg.starts_with("--"))
+                        {
+                            std::string s = arg.substr(2);
+                            if (!this->_optionals.contains(s))
+                                throw std::runtime_error("unknown option '--" + s + "'");
+                            this->_args.at(s)->extract(context);
+                        }
+                        else
+                        {
+                            for (char c : arg.substr(1))
+                            {
+                                if (this->_shorts.contains(c))
+                                {
+                                    const std::string& name = this->_shorts.at(c);
+                                    if (this->_optionals.contains(name))
+                                    {
+                                        this->_args.at(name)->extract(context);
+                                        continue;
+                                    }
+                                }
+                                throw std::runtime_error("unknown option '-" + std::string(1, c) + "'");
+                            }
+                        }
+                        if (this->_args.contains("help") && this->getArg<Flag>("help").getValue())
+                            return *this;
+                        continue;
+                    }
+                }
+                if (i == 0)
+                {
+                    const std::string& name = arg.length() == 1 && this->_shorts.contains(arg[0])
+                        ? this->_shorts.at(arg[0])
+                        : arg;
+                    if (this->_subcommands.contains(name))
+                        return static_cast<Command*>(this->_args.at(name).get())->parse(context);
+                }
+                if (i == this->_positionals.size())
+                    throw std::runtime_error("too many arguments provided");
+                this->_args.at(this->_positionals.at(i++))->extract(context);
+            }
+            for (const auto& [_, arg] : this->_args)
+                (*arg).check();
+            return *this;
+        }
+        catch (const ParsingError& e)
+        {
+            throw e;
+        }
+        catch (const std::exception& e)
+        {
+            throw ParsingError(*this, e.what());
+        }
     }
 
     void Command::help(const Context& context)
@@ -209,85 +288,6 @@ namespace tbaricault::cli
         out << std::endl;
         if (!this->_description.empty())
             out << tbaricault::str::indent(this->_description, 8) << std::endl;
-        return;
-    }
-
-    Command& Command::parse(Context& context)
-    {
-        try
-        {
-            BaseArg::extract(context);
-            bool ignore = false;
-            std::size_t i = 0;
-            while (!context.isEnded())
-            {
-                const std::string& arg = context.nextArg();
-                if (!ignore)
-                {
-                    if (arg == "--")
-                    {
-                        ignore = true;
-                        continue;
-                    }
-                    if (arg.starts_with("-"))
-                    {
-                        if (arg.starts_with("--"))
-                        {
-                            std::string s = arg.substr(2);
-                            if (!this->_optionals.contains(s))
-                                throw std::runtime_error("unknown option '--" + s + "'");
-                            this->_args.at(s)->extract(context);
-                        }
-                        else
-                        {
-                            for (char c : arg.substr(1))
-                            {
-                                if (this->_shorts.contains(c))
-                                {
-                                    const std::string& name = this->_shorts.at(c);
-                                    if (this->_optionals.contains(name))
-                                    {
-                                        this->_args.at(name)->extract(context);
-                                        continue;
-                                    }
-                                }
-                                throw std::runtime_error("unknown option '-" + std::string(1, c) + "'");
-                            }
-                        }
-                        continue;
-                    }
-                }
-                if (i == 0)
-                {
-                    const std::string& name = arg.length() == 1 && this->_shorts.contains(arg[0])
-                        ? this->_shorts.at(arg[0])
-                        : arg;
-                    if (this->_subcommands.contains(name))
-                        return static_cast<Command*>(this->_args.at(name).get())->parse(context);
-                }
-                if (i == this->_positionals.size())
-                    throw std::runtime_error("too many arguments provided");
-                this->_args.at(this->_positionals.at(i++))->extract(context);
-            }
-            if (i < this->_positionals.size())
-                throw std::runtime_error("too few arguments provided");
-            return *this;
-        }
-        catch (const ParsingError& e)
-        {
-            throw e;
-        }
-        catch (const std::exception& e)
-        {
-            throw ParsingError(*this, e.what());
-        }
-    }
-
-    void Command::reset() noexcept
-    {
-        this->_invoked = false;
-        for (auto& [_, arg] : this->_args)
-            (*arg).reset();
         return;
     }
 

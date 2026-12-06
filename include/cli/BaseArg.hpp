@@ -108,11 +108,9 @@ namespace tbaricault::cli
             const std::string& getDescription() const noexcept;
 
             /**
-             * @brief Prints the argument short help
-             * 
-             * @param context Context to print in
+             * @brief Reset the argument
              */
-            virtual void shortHelp(const Context& context) const = 0;
+            virtual void reset() noexcept = 0;
 
             /**
              * @brief Parse and extract arg from context
@@ -124,9 +122,18 @@ namespace tbaricault::cli
             virtual void extract(Context& context);
 
             /**
-             * @brief Reset the argument
+             * @brief Check whether the argument was correctly extracted
+             * 
+             * @throws std::runtime_error If extraction contains errors
              */
-            virtual void reset() noexcept = 0;
+            virtual void check() const;
+
+            /**
+             * @brief Prints the argument short help
+             * 
+             * @param context Context to print in
+             */
+            virtual void shortHelp(const Context& context) const = 0;
 
 
         protected:

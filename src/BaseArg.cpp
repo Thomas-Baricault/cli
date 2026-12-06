@@ -41,4 +41,9 @@ namespace tbaricault::cli
         return;
     }
 
+    void BaseArg::check() const
+    {
+        return;
+    }
+
 }

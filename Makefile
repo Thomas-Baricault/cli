@@ -1,7 +1,10 @@
+INSTALL_PREFIX	?=	
+
+
 all: build
 
 configure:
-	@cmake -S . -B build
+	@cmake -S . -B build -DCMAKE_INSTALL_PREFIX="$(INSTALL_PREFIX)"
 
 build: configure
 	@cmake --build build --parallel
