@@ -66,26 +66,36 @@ namespace tbaricault::cli
     template<typename T>
     void Multiple<T>::extract(Context& context)
     {
-        context.nextArg();
-        if (context.isEnded())
-            throw std::runtime_error("option '" + this->_name + "' requires an argument");
         BaseArg::extract(context);
-        do
+        bool ignore = false;
+        bool found = false;
+        context.nextArg();
+        while (!context.isEnded())
         {
-            const std::string& value = context.getArg(context.getCurrent());
-            if (this->_variadic && context.isProcessingOptions() && value.front() == '-')
+            const std::string& value = context.getCurrent();
+            if (!ignore && value == "--")
+            {
+                ignore = true;
+                context.nextArg();
+                continue;
+            }
+            if (!ignore && this->_variadic && value.front() == '-')
                 break;
             try
             {
                 this->_value.emplace_back(tbaricault::uniconvert::convert<std::string, T>(value));
+                found = true;
+                context.nextArg();
             }
             catch (const std::invalid_argument&)
             {
                 throw std::runtime_error("invalid value for '" + this->_name + "', given '" + value + "'");
             }
-            context.nextArg();
+            if (!this->_variadic)
+                break;
         }
-        while (this->_variadic && !context.isEnded());
+        if (!found)
+            throw std::runtime_error("option '" + this->_name + "' requires an argument");
         return;
     }
 

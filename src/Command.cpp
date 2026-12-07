@@ -56,7 +56,6 @@ namespace tbaricault::cli
         , _shorts(other._shorts)
         , _subcommands(other._subcommands)
         , _positionals(other._positionals)
-        , _variadics(other._variadics)
         , _optionals(other._optionals)
     {
         for (const auto& [name, arg] : other._args)
@@ -74,7 +73,6 @@ namespace tbaricault::cli
         , _args(std::move(other._args))
         , _subcommands(std::move(other._subcommands))
         , _positionals(std::move(other._positionals))
-        , _variadics(std::move(other._variadics))
         , _optionals(std::move(other._optionals))
     {
         other._parent = nullptr;
@@ -98,7 +96,6 @@ namespace tbaricault::cli
         this->_resetSubcommandsParent();
         this->_subcommands = other._subcommands;
         this->_positionals = other._positionals;
-        this->_variadics = other._variadics;
         this->_optionals = other._optionals;
         return *this;
     }
@@ -116,7 +113,6 @@ namespace tbaricault::cli
         this->_resetSubcommandsParent();
         this->_subcommands = std::move(other._subcommands);
         this->_positionals = std::move(other._positionals);
-        this->_variadics = std::move(other._variadics);
         this->_optionals = std::move(other._optionals);
         other._parent = nullptr;
         other._callback = nullptr;
@@ -174,14 +170,23 @@ namespace tbaricault::cli
         try
         {
             BaseArg::extract(context);
+            bool first = true;
+            bool ignore = false;
             std::size_t i = 0;
             while (!context.isEnded())
             {
-                const std::string& arg = context.getArg(context.getCurrent());
-                if (context.isProcessingOptions())
+                const std::string& arg = context.getCurrent();
+                if (!ignore)
                 {
+                    if (arg == "--")
+                    {
+                        ignore = true;
+                        first = false;
+                        continue;
+                    }
                     if (arg.starts_with("-"))
                     {
+                        first = false;
                         if (arg.starts_with("--"))
                         {
                             std::string s = arg.substr(2);
@@ -209,18 +214,19 @@ namespace tbaricault::cli
                             return *this;
                         continue;
                     }
-                }
-                if (i == 0)
-                {
-                    const std::string& name = arg.length() == 1 && this->_shorts.contains(arg[0])
-                        ? this->_shorts.at(arg[0])
-                        : arg;
-                    if (this->_subcommands.contains(name))
-                        return static_cast<Command*>(this->_args.at(name).get())->parse(context);
+                    if (first)
+                    {
+                        const std::string& name = arg.length() == 1 && this->_shorts.contains(arg[0])
+                            ? this->_shorts.at(arg[0])
+                            : arg;
+                        if (this->_subcommands.contains(name))
+                            return static_cast<Command*>(this->_args.at(name).get())->parse(context);
+                    }
                 }
                 if (i == this->_positionals.size())
                     throw std::runtime_error("too many arguments provided");
                 this->_args.at(this->_positionals.at(i++))->extract(context);
+                first = false;
             }
             for (const auto& [_, arg] : this->_args)
                 (*arg).check();

@@ -9,7 +9,6 @@
 
 
 #include <concepts>
-#include <map>
 #include <memory>
 #include <set>
 #include <string>
@@ -247,9 +246,9 @@ namespace tbaricault::cli
             std::unordered_map<char, std::string> _shorts;
 
             /**
-             * @brief Argument short names
+             * @brief Arguments
              */
-            std::map<std::string, std::unique_ptr<BaseArg>> _args;
+            std::unordered_map<std::string, std::unique_ptr<BaseArg>> _args;
 
             /**
              * @brief Subcommands names
@@ -260,11 +259,6 @@ namespace tbaricault::cli
              * @brief Positional argument names
              */
             std::vector<std::string> _positionals;
-
-            /**
-             * @brief Variadic argument names
-             */
-            std::set<std::string> _variadics;
 
             /**
              * @brief Optional argument names

@@ -99,13 +99,6 @@ namespace tbaricault::cli
             Context& operator=(Context&& other) noexcept = default;
 
             /**
-             * @brief Checks whether the context process options
-             * 
-             * @return `true` if process options, `false` otherwise
-             */
-            bool isProcessingOptions() const noexcept;
-
-            /**
              * @brief Checks whether arguments iteration is ended
              * 
              * @return `true` if ended, `false` otherwise
@@ -141,20 +134,11 @@ namespace tbaricault::cli
             std::span<const std::string> getArgv() const noexcept;
 
             /**
-             * @brief Returns the index of the current reading argument
+             * @brief Returns the current argument
              * 
-             * @return Index
+             * @return Current argument
              */
-            std::size_t getCurrent() const noexcept;
-
-            /**
-             * @brief Returns the argument at a specific index
-             * 
-             * @param i Argument index
-             * 
-             * @return Argument
-             */
-            const std::string& getArg(std::size_t i) const;
+            const std::string& getCurrent() const noexcept;
 
             /**
              * @brief Sets the output stream
@@ -197,11 +181,6 @@ namespace tbaricault::cli
              * @brief Current argument index
              */
             std::size_t _current = 0;
-
-            /**
-             * @brief Whether options need to be process
-             */
-            bool _processOptions = true;
 
     };
 

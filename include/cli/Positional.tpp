@@ -33,7 +33,7 @@ namespace tbaricault::cli
     void Positional<T>::extract(Context& context)
     {
         BaseArg::extract(context);
-        const std::string& value = context.getArg(context.getCurrent());
+        const std::string& value = context.getCurrent();
         try
         {
             this->_value = tbaricault::uniconvert::convert<std::string, T>(value);

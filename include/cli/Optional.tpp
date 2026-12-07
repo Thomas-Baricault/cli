@@ -42,11 +42,11 @@ namespace tbaricault::cli
     template<typename T>
     void Optional<T>::extract(Context& context)
     {
+        BaseArg::extract(context);
         context.nextArg();
         if (context.isEnded())
             throw std::runtime_error("option '" + this->_name + "' requires an argument");
-        BaseArg::extract(context);
-        const std::string& value = context.getArg(context.getCurrent());
+        const std::string& value = context.getCurrent();
         try
         {
             this->_value = tbaricault::uniconvert::convert<std::string, T>(value);

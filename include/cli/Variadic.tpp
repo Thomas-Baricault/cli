@@ -67,22 +67,28 @@ namespace tbaricault::cli
     void Variadic<T>::extract(Context& context)
     {
         BaseArg::extract(context);
-        do
+        bool ignore = false;
+        while (!context.isEnded())
         {
-            const std::string& value = context.getArg(context.getCurrent());
-            if (context.isProcessingOptions() && value.front() == '-')
+            const std::string& value = context.getCurrent();
+            if (!ignore && value == "--")
+            {
+                ignore = true;
+                context.nextArg();
+                continue;
+            }
+            if (!ignore && value.front() == '-')
                 break;
             try
             {
                 this->_value.emplace_back(tbaricault::uniconvert::convert<std::string, T>(value));
+                context.nextArg();
             }
             catch (const std::invalid_argument&)
             {
                 throw std::runtime_error("invalid value for '" + this->_name + "', given '" + value + "'");
             }
-            context.nextArg();
         }
-        while (this->_value.size() < this->_maxValues && !context.isEnded());
         return;
     }
 
