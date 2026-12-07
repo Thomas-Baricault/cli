@@ -34,11 +34,12 @@ namespace tbaricault::cli
         return this->_message.c_str();
     }
 
-    Command::Command(bool enableHelp)
+    Command::Command(bool useDefaultHelp)
         : Arg::Arg()
         , ShortedArg::ShortedArg()
+        , _useDefaultHelp(useDefaultHelp)
     {
-        if (!enableHelp)
+        if (!useDefaultHelp)
             return;
         this->add(Flag()
             .setName("help")
@@ -133,6 +134,11 @@ namespace tbaricault::cli
         return result;
     }
 
+    bool Command::isUsingDefaultHelp() const noexcept
+    {
+        return this->_useDefaultHelp;
+    }
+
     std::string Command::getFullPath() const
     {
         std::string result = this->_name;
@@ -220,7 +226,10 @@ namespace tbaricault::cli
                             ? this->_shorts.at(arg[0])
                             : arg;
                         if (this->_subcommands.contains(name))
+                        {
+                            context.nextArg();
                             return static_cast<Command*>(this->_args.at(name).get())->parse(context);
+                        }
                     }
                 }
                 if (i == this->_positionals.size())

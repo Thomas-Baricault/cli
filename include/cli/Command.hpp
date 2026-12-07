@@ -88,7 +88,7 @@ namespace tbaricault::cli
             /**
              * @brief Default constructor
              */
-            Command(bool enableHelp = true);
+            Command(bool useDefaultHelp = true);
 
             /**
              * @brief Copy constructor
@@ -131,6 +131,13 @@ namespace tbaricault::cli
              * @brief Returns the command line corresponding to the command state
              */
             virtual operator std::string() const override;
+
+            /**
+             * @brief Returns whether the command use the default help message
+             * 
+             * @return `true` if use the default help message, `false` otherwise
+             */
+            bool isUsingDefaultHelp() const noexcept;
 
             /**
              * @brief Returns the command full path
@@ -264,6 +271,11 @@ namespace tbaricault::cli
              * @brief Optional argument names
              */
             std::set<std::string> _optionals;
+
+            /**
+             * @brief Whether the command use the default help message
+             */
+            bool _useDefaultHelp;
 
 
             /**

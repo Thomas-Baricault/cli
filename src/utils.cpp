@@ -27,7 +27,7 @@ namespace tbaricault::cli
         try
         {
             Command& result = command.parse(context);
-            if (result.getArg<Flag>("help").getValue())
+            if (result.isUsingDefaultHelp() && result.getArg<Flag>("help").getValue())
                 result.help(context);
             else if (result.getCallback())
                 return result.getCallback()(context, result);
