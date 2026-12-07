@@ -14,6 +14,12 @@
 namespace tbaricault::cli
 {
 
+    template<typename T>
+    T* Command::getData() const noexcept
+    {
+        return static_cast<T*>(this->_data);
+    }
+
     template<std::derived_from<BaseArg> T>
     const T& Command::getArg(const std::string& name) const
     {
@@ -28,6 +34,13 @@ namespace tbaricault::cli
         if (this->_args.contains(name))
             return *static_cast<T*>(this->_args.at(name).get());
         throw std::invalid_argument("no argument names '" + name + "'");
+    }
+
+    template<typename T>
+    Command& Command::setData(T* value)
+    {
+        this->_data = static_cast<void*>(value);
+        return *this;
     }
 
     template<std::derived_from<BaseArg> T>

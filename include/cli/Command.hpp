@@ -154,6 +154,16 @@ namespace tbaricault::cli
             Callback getCallback() const noexcept;
 
             /**
+             * @brief Returns the command data pointer
+             * 
+             * @tparam T Data type
+             * 
+             * @return Data pointer
+             */
+            template<typename T = void>
+            T* getData() const noexcept;
+
+            /**
              * @brief Returns the argument associated to a name
              * 
              * @tparam T Argument type
@@ -189,6 +199,18 @@ namespace tbaricault::cli
              * @return Reference to this command
              */
             Command& setCallback(Callback value);
+
+            /**
+             * @brief Sets the command data pointer
+             * 
+             * @tparam T Data type
+             * 
+             * @param value Data pointer
+             * 
+             * @return Reference to this command
+             */
+            template<typename T = void>
+            Command& setData(T* value);
 
             /**
              * @brief Adds an argument
@@ -246,6 +268,11 @@ namespace tbaricault::cli
              * @brief Command callback
              */
             Callback _callback = nullptr;
+
+            /**
+             * @brief Data pointer
+             */
+            void* _data = nullptr;
 
             /**
              * @brief Argument short names
