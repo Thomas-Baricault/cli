@@ -114,8 +114,6 @@ namespace tbaricault::cli
              * @param context Context to parse
              * 
              * @throws std::runtime_error If parsing failed
-             * 
-             * @warning This function will always throw for command, use `parse` instead
              */
             virtual void extract(Context& context) override;
 
