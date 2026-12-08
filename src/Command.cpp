@@ -54,6 +54,7 @@ namespace tbaricault::cli
         , ShortedArg::ShortedArg(other)
         , _parent(nullptr)
         , _callback(other._callback)
+        , _data(other._data)
         , _shorts(other._shorts)
         , _subcommands(other._subcommands)
         , _positionals(other._positionals)
@@ -70,6 +71,7 @@ namespace tbaricault::cli
         , ShortedArg::ShortedArg(std::move(other))
         , _parent(other._parent)
         , _callback(other._callback)
+        , _data(other._data)
         , _shorts(std::move(other._shorts))
         , _args(std::move(other._args))
         , _subcommands(std::move(other._subcommands))
@@ -78,6 +80,7 @@ namespace tbaricault::cli
     {
         other._parent = nullptr;
         other._callback = nullptr;
+        other._data = nullptr;
         this->_resetSubcommandsParent();
         return;
     }
@@ -90,6 +93,7 @@ namespace tbaricault::cli
         ShortedArg::operator=(other);
         this->_parent = nullptr;
         this->_callback = other._callback;
+        this->_data = other._data;
         this->_shorts = other._shorts;
         this->_args.clear();
         for (const auto& [name, arg] : other._args)
@@ -109,6 +113,7 @@ namespace tbaricault::cli
         ShortedArg::operator=(std::move(other));
         this->_parent = other._parent;
         this->_callback = other._callback;
+        this->_data = other._data;
         this->_shorts = std::move(other._shorts);
         this->_args = std::move(other._args);
         this->_resetSubcommandsParent();
@@ -117,6 +122,7 @@ namespace tbaricault::cli
         this->_optionals = std::move(other._optionals);
         other._parent = nullptr;
         other._callback = nullptr;
+        other._data = nullptr;
         return *this;
     }
 
