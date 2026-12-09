@@ -47,14 +47,6 @@ namespace tbaricault::cli
     }
 
     template<typename T>
-    void Positional<T>::check() const
-    {
-        if (!this->_invoked)
-            throw std::runtime_error("missing value for '" + this->getName() + "'");
-        return;
-    }
-
-    template<typename T>
     void Positional<T>::shortHelp(const Context& context) const
     {
         std::ostream& out = context.getOut();

@@ -83,13 +83,6 @@ namespace tbaricault::cli
             virtual void extract(Context& context) override;
 
             /**
-             * @brief Check whether the argument was correctly extracted
-             * 
-             * @throws std::runtime_error If extraction contains errors
-             */
-            virtual void check() const override;
-
-            /**
              * @brief Prints the argument short help
              * 
              * @param context Context to print in

@@ -46,8 +46,6 @@ namespace tbaricault::cli
     template<std::derived_from<BaseArg> T>
     Command& Command::add(const Arg<T>& arg)
     {
-        if (arg.getName().length() < 2)
-            throw std::invalid_argument("invalid argument name '" + arg.getName() + "': argument name length cannot be less than 2");
         if (this->_args.contains(arg.getName()))
             throw std::invalid_argument("invalid argument name '" + arg.getName() + "': duplicated argument name");
         const auto* ptr = dynamic_cast<const ShortedArg<T>*>(&arg);
