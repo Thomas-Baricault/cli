@@ -140,6 +140,13 @@ namespace tbaricault::cli
             bool isUsingDefaultHelp() const noexcept;
 
             /**
+             * @brief Returns the command prefix
+             * 
+             * @return Prefix
+             */
+            std::string getPrefix() const;
+
+            /**
              * @brief Returns the command full path
              * 
              * @return Full path

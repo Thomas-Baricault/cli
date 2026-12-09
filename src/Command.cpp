@@ -128,9 +128,10 @@ namespace tbaricault::cli
 
     Command::operator std::string() const
     {
-        if (!this->_invoked)
-            return "";
-        std::string result = this->getFullPath();
+        std::string result = this->_name;
+        for (const auto& name : this->_subcommands)
+            if (this->_args.at(name)->isInvoked())
+                return result + ' ' + static_cast<std::string>(*this->_args.at(name));
         for (const auto& name : this->_positionals)
             if (this->_args.at(name)->isInvoked())
                 result += ' ' + static_cast<std::string>(*this->_args.at(name));
@@ -145,17 +146,25 @@ namespace tbaricault::cli
         return this->_useDefaultHelp;
     }
 
-    std::string Command::getFullPath() const
+    std::string Command::getPrefix() const
     {
-        std::string result = this->_name;
+        std::string result;
         Command* command = this->_parent;
         while (command)
         {
-            if (!command->_name.empty())
-                result = command->_name + ' ' + result;
+            if (!result.empty())
+                result = result + ' ';
+            result = command->_name + result;
             command = command->_parent;
         }
         return result;
+    }
+
+    std::string Command::getFullPath() const
+    {
+        return this->_parent
+            ? this->getPrefix() + ' ' + this->_name
+            : this->_name;
     }
 
     Command::Callback Command::getCallback() const noexcept
