@@ -157,6 +157,11 @@ namespace tbaricault::cli
             /**
              * @brief Iterates through the arguments
              */
+            void previousArg() noexcept;
+
+            /**
+             * @brief Iterates through the arguments
+             */
             void nextArg() noexcept;
 
 

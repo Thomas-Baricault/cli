@@ -124,6 +124,13 @@ namespace tbaricault::cli
         return;
     }
 
+    void Context::previousArg() noexcept
+    {
+        if (this->_current)
+            this->_current--;
+        return;
+    }
+
     void Context::nextArg() noexcept
     {
         if (!this->isEnded())

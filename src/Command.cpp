@@ -199,6 +199,8 @@ namespace tbaricault::cli
                 const std::string& arg = context.getCurrent();
                 if (!ignore)
                 {
+                    if (arg == "-")
+                        throw std::runtime_error("missing option name");
                     if (arg == "--")
                     {
                         ignore = true;
@@ -217,6 +219,7 @@ namespace tbaricault::cli
                         }
                         else
                         {
+                            context.nextArg();
                             for (char c : arg.substr(1))
                             {
                                 if (this->_shorts.contains(c))
@@ -224,6 +227,7 @@ namespace tbaricault::cli
                                     const std::string& name = this->_shorts.at(c);
                                     if (this->_optionals.contains(name))
                                     {
+                                        context.previousArg();
                                         this->_args.at(name)->extract(context);
                                         continue;
                                     }
