@@ -286,11 +286,12 @@ namespace tbaricault::cli
              */
             std::unordered_map<char, std::string> _shorts;
 
+        public:
             /**
              * @brief Arguments
              */
             std::unordered_map<std::string, std::unique_ptr<BaseArg>> _args;
-
+        private:
             /**
              * @brief Subcommands names
              */

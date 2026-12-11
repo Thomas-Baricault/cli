@@ -116,10 +116,10 @@ namespace tbaricault::cli
         this->_data = other._data;
         this->_shorts = std::move(other._shorts);
         this->_args = std::move(other._args);
-        this->_resetSubcommandsParent();
         this->_subcommands = std::move(other._subcommands);
         this->_positionals = std::move(other._positionals);
         this->_optionals = std::move(other._optionals);
+        this->_resetSubcommandsParent();
         other._parent = nullptr;
         other._callback = nullptr;
         other._data = nullptr;
