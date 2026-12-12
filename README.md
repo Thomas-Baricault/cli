@@ -23,6 +23,7 @@ This is a C++23 library providing tools to created powerful CLIs. This library s
 - [Examples](#examples)
     - [Simple CLI](#simple-cli)
     - [Positional argument](#positional-argument)
+- [Roadmap](#roadmap)
 - [License](#license)
 
 ## Features
@@ -256,6 +257,10 @@ OPTIONS:
     --help, -h
         Show help message
 ```
+
+## Roadmap
+
+- Escaping
 
 ## License
 
